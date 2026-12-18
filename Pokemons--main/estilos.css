@@ -1,0 +1,203 @@
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #fff;
+  color: #1d2a3a;
+  margin: 0;
+  font: 700 1.05rem/1.5 Nunito, Arial, sans-serif;
+}
+
+h1, h2, p { margin: 0; }
+
+.sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+/* Portada */
+.portada {
+  width: min(760px, 92%);
+  margin: 0 auto;
+  padding: clamp(48px, 9vh, 96px) 0 clamp(36px, 6vh, 64px);
+  text-align: center;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .34em;
+  font-size: clamp(2rem, 7vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+h1 img { width: .96em; height: .96em; }
+
+.portada p {
+  max-width: 44ch;
+  margin: 0 auto;
+  color: #405063;
+  font-size: 1.15rem;
+  text-wrap: pretty;
+}
+
+.fila {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.fila span {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #f1f4f8;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.fila span:nth-child(3n+1) { background: #e2f6eb; }
+.fila span:nth-child(3n+2) { background: #ffeddf; }
+.fila span:nth-child(3n)   { background: #e3f3ff; }
+
+.fila img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* Una franja por Pokémon */
+.slot {
+  --bg: #e2f6eb;
+  --ink: #20704d;
+  background: var(--bg);
+  padding: clamp(40px, 8vh, 80px) 0;
+}
+
+.slot.fuego { --bg: #ffeddf; --ink: #ac481d; }
+.slot.agua  { --bg: #e3f3ff; --ink: #1c659f; }
+
+.slot-in {
+  width: min(980px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 6vw, 72px);
+}
+
+.slot:nth-of-type(even) .art { order: 2; }
+
+.art {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 400px);
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.art:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, white 17%, transparent 18% 23%, white 24% 30%, transparent 31%), linear-gradient(white 46%, transparent 46% 54%, white 54%);
+  opacity: .55;
+}
+
+.art > img {
+  position: absolute;
+  width: 78%;
+  height: 96%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.number {
+  position: absolute;
+  z-index: 1;
+  top: 4%;
+  left: 4%;
+  font-size: .95rem;
+  font-weight: 900;
+  letter-spacing: .035em;
+  color: var(--ink);
+  background: #ffffffd9;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .95rem;
+  font-weight: 900;
+  color: var(--ink);
+  background: #ffffffd9;
+  padding: 4px 14px 4px 8px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.meta img { width: 20px; height: 20px; }
+
+h2 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.desc {
+  max-width: 34ch;
+  color: #405063;
+  font-size: 1.15rem;
+  text-wrap: pretty;
+}
+
+.nota {
+  max-width: 34ch;
+  margin-top: 18px;
+  padding-left: 14px;
+  border-left: 4px solid var(--ink);
+  color: var(--ink);
+}
+
+/* Cierre */
+.cierre {
+  width: min(760px, 92%);
+  margin: 0 auto;
+  padding: clamp(48px, 9vh, 88px) 0;
+  text-align: center;
+}
+
+.cierre h2 { margin-bottom: 6px; }
+.cierre p { color: #405063; font-size: 1.15rem; }
+
+@media (max-width: 760px) {
+  .slot-in { grid-template-columns: 1fr; text-align: center; }
+  .slot:nth-of-type(even) .art { order: 0; }
+  .art { width: min(100%, 300px); }
+  .desc, .nota { margin-left: auto; margin-right: auto; }
+  .nota { border-left: 0; padding-left: 0; }
+}
+
+@media print {
+  body { print-color-adjust: exact; }
+  .slot { break-inside: avoid; }
+}
